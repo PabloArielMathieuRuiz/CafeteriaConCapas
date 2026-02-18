@@ -15,6 +15,12 @@ import validacion.ValidacionInt;
 import modelo.Pedido;
 
 
+/**
+ * Clase VistaConsola.
+ * 
+ * Se encarga de toda la interacción con el usuario a través de la consola.
+ * Forma parte de la capa Vista dentro del patrón MVC.
+ */
 public class VistaConsola {
     private Mensaje mensaje; 
 
@@ -22,7 +28,10 @@ public class VistaConsola {
     private ValidacionInt validacion;
 
    
-    
+    /**
+     * Constructor.
+     * Inicializa los objetos necesarios para la interacción por consola.
+     */
 
     public VistaConsola() {
         sc = new Scanner(System.in);
@@ -47,7 +56,9 @@ public class VistaConsola {
         return opcion;
     }
     
-    
+    /**
+     * Solicita el nombre del cliente.
+     */
     public String pedirNombreCliente() {
     	
         mensaje.print("Nombre del cliente: ");
@@ -55,6 +66,10 @@ public class VistaConsola {
         return nombre;
         
     }
+    
+    /**
+     * Solicita los apellidos del cliente.
+     */
     public String pedirApellidosCliente() {
 		// TODO Auto-generated method stub
 		mensaje.print("Apellidos del cliente: ");
@@ -63,13 +78,18 @@ public class VistaConsola {
         
 	}
     
+    /**
+     * Solicita el teléfono del cliente.
+     */
     public String pedirTelefono() {
     	
     	mensaje.print("Telefono del cliente: ");
         String telefono = sc.nextLine().trim();
         return telefono;
 	}
-    
+    /**
+     * Solicita el email del cliente.
+     */
     public String pedirEmail() {
     	
         mensaje.print("Email del cliente: ");
@@ -79,7 +99,12 @@ public class VistaConsola {
     }
    
 
-    // --- PEDIR PRODUCTOS ---
+    /**
+     * Permite al usuario introducir productos hasta que escriba "fin".
+     * 
+     * @param productos lista donde se guardan los productos seleccionados
+     * @param menu mapa con el nombre del producto y su precio
+     */
     public void pedirProductos(ArrayList<String> productos, Map<String, Double> menu) {
 
         String producto = "";

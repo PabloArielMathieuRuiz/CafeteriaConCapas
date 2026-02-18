@@ -1,17 +1,38 @@
 package modelo;
 
+/**
+ * Clase que representa un cliente de la cafetería.
+ * 
+ * Contiene los datos personales necesarios para realizar un pedido:
+ * nombre, apellidos, teléfono y email.
+ */
+
 public class Cliente {
 	
-	
+	// Atributos privados (encapsulación)
 	private String nombreCliente;
 	private String apellidosCliente;
 	private String telefono;
 	private String email;
 	
-	//Constructor Vacio
+	/**
+	 * Constructor vacío.
+	 * 
+	 * Permite crear un objeto Cliente sin inicializar atributos.
+	 * Puede ser útil si se usan setters posteriormente.
+	 */
 	public Cliente() {
 	}
-	//Constructor parametrizado
+	/**
+	 * Constructor parametrizado.
+	 * 
+	 * Permite crear un cliente con todos sus datos.
+	 * 
+	 * @param nombreCliente nombre del cliente
+	 * @param apellidosCliente apellidos del cliente
+	 * @param telefono teléfono del cliente
+	 * @param email correo electrónico del cliente
+	 */
 	public Cliente(String nombreCliente, String apellidosCliente, String telefono, String email) {
 
         this.nombreCliente = nombreCliente;

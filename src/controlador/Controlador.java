@@ -67,6 +67,11 @@ public class Controlador {
         }
     }
     
+    
+    /**
+     * Obtiene los dos tipos de menú (HashMap y TreeMap)
+     * desde la lógica y los envía a la vista para mostrarlos.
+     */
     public void mostrarMenuProductos () {
     	
     	//recojemos los dos menus
@@ -79,19 +84,24 @@ public class Controlador {
     }
     
     
+    /**
+     * Obtiene la lista de pedidos atendidos desde la lógica
+     * y la envía a la vista para su visualización.
+     */
     public void mostrarPedidosAtendidos() {
     	
     	List<Pedido> pedidosAtendidos = logica.getPedidosAtendidos();
     	vista.mostrarPedidos(pedidosAtendidos);
     }
     
-    
+    /**
+     * Obtiene la lista de pedidos pendientes desde la lógica
+     * y la muestra en la vista.
+     */
     public void mostrarPedidosPendientes() {
     	
-    	List<Pedido> PedidosPendientes = logica.getPedidosPendientes();
-    	vista.mostrarPedidos(PedidosPendientes);
-    	
-    	
+    	List<Pedido> pedidosPendientes = logica.getPedidosPendientes();
+    	vista.mostrarPedidos(pedidosPendientes);
     }
     
     

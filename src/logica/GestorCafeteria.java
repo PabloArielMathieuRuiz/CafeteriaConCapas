@@ -191,7 +191,7 @@ public class GestorCafeteria {
         
         String codigo = vista.generarCodigoOperacion();
         vista.registrarOperacion(codigo);
-        persistencia.guardarPedidoEnTxt(pedido, codigo);
+        persistencia.guardarPedidoEnTxt(pedido, menuHashMap);
     }
 
     /**
