@@ -14,7 +14,7 @@ public class Pedido {
     private static int contadorPedidos = 1;
 
     private final int numPedido;
-    private String cliente;
+    private Cliente cliente;
     private List<String> productos;
 
     /**
@@ -27,9 +27,9 @@ public class Pedido {
      * @param productos lista de productos del pedido
      * @throws IllegalArgumentException si el cliente o los productos están vacíos
      */
-    public Pedido(String cliente, List<String> productos) {
+    public Pedido(Cliente cliente, List<String> productos) {
 
-        if (cliente == null || cliente.trim().isEmpty()) {
+        if (cliente == null) {
             throw new IllegalArgumentException("El nombre del cliente no puede ser nulo o vacío");
         }
         if (productos == null || productos.isEmpty()) {
@@ -55,7 +55,7 @@ public class Pedido {
      * 
      * @return nombre del cliente
      */
-    public String getCliente() {
+    public Cliente getCliente() {
         return cliente;
     }
 
@@ -75,7 +75,7 @@ public class Pedido {
      * @return pedido en formato String
      */
     public String toFormatoArchivo() {
-        return "Pedido Nº" + numPedido + ": " + cliente + " - " +
+        return "Pedido Nº" + numPedido + " : " + cliente + " - " +
                String.join(", ", productos);
     }
 

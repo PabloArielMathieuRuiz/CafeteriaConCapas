@@ -6,3 +6,11 @@ Pedido: Pedido Nº1: pablo - cafe, te verde
 Codigo: DPX2208
 Fecha: 11/02/2026 19:33:39
 ------------------------------------
+Pedido: Pedido Nº1 : pablo - donut
+Codigo: KXN4963
+Fecha: 16/02/2026 18:27:16
+------------------------------------
+Pedido: Pedido Nº1 : pablo ariel - cafe, te verde
+Codigo: PDY9241
+Fecha: 18/02/2026 18:55:30
+------------------------------------

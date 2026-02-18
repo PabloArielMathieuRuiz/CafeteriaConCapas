@@ -13,14 +13,14 @@ import java.util.Random;
 
 import validacion.ValidacionInt;
 import modelo.Pedido;
-import modelo.Cliente;
+
 
 public class VistaConsola {
     private Mensaje mensaje; 
 
     private Scanner sc;
     private ValidacionInt validacion;
-    private Cliente cliente;
+
    
     
 
@@ -28,7 +28,6 @@ public class VistaConsola {
         sc = new Scanner(System.in);
         validacion = new ValidacionInt();
         mensaje = new Mensaje();
-        cliente = new Cliente();
     }
 
     // --- MENÚ PRINCIPAL ---
@@ -47,19 +46,41 @@ public class VistaConsola {
         sc.nextLine(); // limpiar buffer
         return opcion;
     }
-
-    // --- PEDIR NOMBRE DEL CLIENTE ---
-    public void pedirNombreCliente() {
+    
+    
+    public String pedirNombreCliente() {
+    	
         mensaje.print("Nombre del cliente: ");
-        String nombreCliente = sc.nextLine().trim();
-        cliente.setNombreCliente(nombreCliente);
+        String nombre = sc.nextLine().trim();
+        return nombre;
         
-        
-       
     }
+    public String pedirApellidosCliente() {
+		// TODO Auto-generated method stub
+		mensaje.print("Apellidos del cliente: ");
+        String apellidos = sc.nextLine().trim();
+        return apellidos;
+        
+	}
+    
+    public String pedirTelefono() {
+    	
+    	mensaje.print("Telefono del cliente: ");
+        String telefono = sc.nextLine().trim();
+        return telefono;
+	}
+    
+    public String pedirEmail() {
+    	
+        mensaje.print("Email del cliente: ");
+        String email = sc.nextLine().trim();
+        return email;
+        
+    }
+   
 
     // --- PEDIR PRODUCTOS ---
-    public void pedirProductos( ArrayList<String> productos, Map<String, Double> menu) {
+    public void pedirProductos(ArrayList<String> productos, Map<String, Double> menu) {
 
         String producto = "";
 
@@ -156,4 +177,10 @@ public class VistaConsola {
         mensaje.println("Gracias por usar el servicio");
         sc.close();
     }
+
+	
+
+	
+
+	
 }

@@ -10,17 +10,9 @@ public class Cliente {
 	
 	//Constructor Vacio
 	public Cliente() {
-		this.nombreCliente = "sin asignar";
-		this.apellidosCliente = "sin asignar" ;
-		this.telefono = "sin asignar";
-		this.email = "sin asignar";
 	}
 	//Constructor parametrizado
 	public Cliente(String nombreCliente, String apellidosCliente, String telefono, String email) {
-
-        if (nombreCliente == null || nombreCliente.trim().isEmpty()) {
-            throw new IllegalArgumentException("El nombre del cliente no puede ser nulo o vacío");
-        }
 
         this.nombreCliente = nombreCliente;
         this.apellidosCliente = apellidosCliente;
@@ -37,7 +29,7 @@ public class Cliente {
 	public void setNombreCliente(String nombreCliente) {
 		
 		if(nombreCliente == null || nombreCliente.trim().isEmpty()) {
-			throw new IllegalArgumentException("El nombre del producto no puede ser nulo o vacio");
+			throw new IllegalArgumentException("El nombre del cliente no puede ser nulo o vacio");
 		}
 		this.nombreCliente = nombreCliente;
 	}
@@ -48,7 +40,7 @@ public class Cliente {
 
 	public void setApellidosCliente(String apellidosCliente) {
 		if(apellidosCliente == null || apellidosCliente.trim().isEmpty()) {
-			throw new IllegalArgumentException("El nombre del producto no puede ser nulo o vacio");
+			throw new IllegalArgumentException("El apellido del cliente no puede ser nulo o vacio");
 		}
 		this.apellidosCliente = apellidosCliente;
 	}
@@ -59,7 +51,7 @@ public class Cliente {
 
 	public void setTelefono(String telefono) {
 		if(telefono == null || telefono.trim().isEmpty()|| telefono.length() <= 9)  {
-			throw new IllegalArgumentException("El nombre del producto no puede ser nulo o vacio");
+			throw new IllegalArgumentException("El telefono no puede ser menor de 9 caracteres o vacio");
 		}
 		this.telefono = telefono;
 	}
@@ -70,11 +62,16 @@ public class Cliente {
 
 	public void setEmail(String email) {
 		if(email == null || email.trim().isEmpty()) {
-			throw new IllegalArgumentException("El nombre del producto no puede ser nulo o vacio");
+			throw new IllegalArgumentException("El email no puede ser nulo o vacio");
 		}
 		this.email = email;
 	}
 	
+	@Override
+	public String toString(){
+		return nombreCliente + " " + apellidosCliente;
+		
+	}
 	
 
 

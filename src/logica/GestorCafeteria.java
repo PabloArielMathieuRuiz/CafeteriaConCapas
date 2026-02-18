@@ -31,8 +31,8 @@ public class GestorCafeteria {
     private VistaConsola vista;
     private Mensaje mensaje;
 	private ValidacionInt validacion;
-	private RegistrarOperacion persistencia;
-	private Cliente cliente;
+	private RegistrarOperacion persistencia; 
+
 	
 	private Scanner sc;
 	
@@ -53,7 +53,7 @@ public class GestorCafeteria {
 	    validacion = new ValidacionInt();
 	    persistencia = new RegistrarOperacion();
 	    vista = new VistaConsola();
-	    cliente = new Cliente();
+
 	}
 
 
@@ -73,14 +73,6 @@ public class GestorCafeteria {
         menuTreeMap.putAll(menuHashMap);
 	}
 
-    /**
-     * Añade un pedido a la lista de pendientes.
-     * 
-     * @param pedido pedido que se quiere añadir
-     */
-    public void añadirPedidoAColeccion(Pedido pedido) {
-        pedidosPendientes.add(pedido);
-    }
 
     /**
      * Atiende el primer pedido pendiente.
@@ -138,22 +130,49 @@ public class GestorCafeteria {
      */
     public void añadirPedido() {
 
-        String nombreCliente = cliente.getNombreCliente();
+        try {
 
-        ArrayList<String> productos = new ArrayList<>();
-        vista.pedirProductos(productos, menuHashMap);
+            // 1️⃣ Pedimos datos del cliente
+            String nombre = vista.pedirNombreCliente();
+            String apellidos = vista.pedirApellidosCliente();
+            String telefono = vista.pedirTelefono();
+            String email = vista.pedirEmail();
 
+            // 2️⃣ Creamos el objeto Cliente
+            Cliente cliente = new Cliente(nombre, apellidos, telefono, email);
 
-        if (productos.isEmpty()) {
-        	//en el caso de que no se pida nada no de añade un pedido 
-            mensaje.println("Pedido vacío, no se añadió.");
-            return;
+            // 3️⃣ Creamos lista de productos
+            ArrayList<String> productos = new ArrayList<>();
+
+            // 4️⃣ Pedimos los productos a la vista
+            vista.pedirProductos(productos, menuHashMap);
+
+            if (productos.isEmpty()) {
+                mensaje.println("Pedido vacío, no se añadió.");
+                return;
+            }
+
+            // 5️⃣ Creamos el Pedido con el objeto Cliente
+            Pedido pedido = new Pedido(cliente, productos);
+
+            // 6️⃣ Lo añadimos a la colección
+            pedidosPendientes.add(pedido);
+
+            mensaje.println("Pedido añadido correctamente.");
+
+        } catch (IllegalArgumentException e) {
+            mensaje.println("Error: " + e.getMessage());
         }
+    }
 
-        Pedido pedido = new Pedido(nombreCliente, productos);
-        añadirPedidoAColeccion(pedido);
-        
-        mensaje.println("Pedido añadido correctamente.");
+    
+    /**
+     * Añade un pedido a la lista de pendientes.
+     * 
+     * @param pedido pedido que se quiere añadir
+     */
+    public void añadirPedidoAColeccion(Pedido pedido) {
+        pedidosPendientes.add(pedido);
     }
 
     /**
