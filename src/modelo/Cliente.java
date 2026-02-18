@@ -1,26 +1,39 @@
 package modelo;
 
+/**
+ * Clase que representa un cliente de la cafetería.
+ * 
+ * Contiene los datos personales necesarios para realizar un pedido:
+ * nombre, apellidos, teléfono y email.
+ */
+
 public class Cliente {
 	
-	
+	// Atributos privados (encapsulación)
 	private String nombreCliente;
 	private String apellidosCliente;
 	private String telefono;
 	private String email;
 	
-	//Constructor Vacio
+	/**
+	 * Constructor vacío.
+	 * 
+	 * Permite crear un objeto Cliente sin inicializar atributos.
+	 * Puede ser útil si se usan setters posteriormente.
+	 */
 	public Cliente() {
-		this.nombreCliente = "sin asignar";
-		this.apellidosCliente = "sin asignar" ;
-		this.telefono = "sin asignar";
-		this.email = "sin asignar";
 	}
-	//Constructor parametrizado
+	/**
+	 * Constructor parametrizado.
+	 * 
+	 * Permite crear un cliente con todos sus datos.
+	 * 
+	 * @param nombreCliente nombre del cliente
+	 * @param apellidosCliente apellidos del cliente
+	 * @param telefono teléfono del cliente
+	 * @param email correo electrónico del cliente
+	 */
 	public Cliente(String nombreCliente, String apellidosCliente, String telefono, String email) {
-
-        if (nombreCliente == null || nombreCliente.trim().isEmpty()) {
-            throw new IllegalArgumentException("El nombre del cliente no puede ser nulo o vacío");
-        }
 
         this.nombreCliente = nombreCliente;
         this.apellidosCliente = apellidosCliente;
@@ -37,7 +50,7 @@ public class Cliente {
 	public void setNombreCliente(String nombreCliente) {
 		
 		if(nombreCliente == null || nombreCliente.trim().isEmpty()) {
-			throw new IllegalArgumentException("El nombre del producto no puede ser nulo o vacio");
+			throw new IllegalArgumentException("El nombre del cliente no puede ser nulo o vacio");
 		}
 		this.nombreCliente = nombreCliente;
 	}
@@ -48,7 +61,7 @@ public class Cliente {
 
 	public void setApellidosCliente(String apellidosCliente) {
 		if(apellidosCliente == null || apellidosCliente.trim().isEmpty()) {
-			throw new IllegalArgumentException("El nombre del producto no puede ser nulo o vacio");
+			throw new IllegalArgumentException("El apellido del cliente no puede ser nulo o vacio");
 		}
 		this.apellidosCliente = apellidosCliente;
 	}
@@ -59,7 +72,7 @@ public class Cliente {
 
 	public void setTelefono(String telefono) {
 		if(telefono == null || telefono.trim().isEmpty()|| telefono.length() <= 9)  {
-			throw new IllegalArgumentException("El nombre del producto no puede ser nulo o vacio");
+			throw new IllegalArgumentException("El telefono no puede ser menor de 9 caracteres o vacio");
 		}
 		this.telefono = telefono;
 	}
@@ -70,11 +83,16 @@ public class Cliente {
 
 	public void setEmail(String email) {
 		if(email == null || email.trim().isEmpty()) {
-			throw new IllegalArgumentException("El nombre del producto no puede ser nulo o vacio");
+			throw new IllegalArgumentException("El email no puede ser nulo o vacio");
 		}
 		this.email = email;
 	}
 	
+	@Override
+	public String toString(){
+		return nombreCliente + " " + apellidosCliente;
+		
+	}
 	
 
 

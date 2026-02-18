@@ -13,22 +13,30 @@ import java.util.Random;
 
 import validacion.ValidacionInt;
 import modelo.Pedido;
-import modelo.Cliente;
 
+
+/**
+ * Clase VistaConsola.
+ * 
+ * Se encarga de toda la interacción con el usuario a través de la consola.
+ * Forma parte de la capa Vista dentro del patrón MVC.
+ */
 public class VistaConsola {
     private Mensaje mensaje; 
 
     private Scanner sc;
     private ValidacionInt validacion;
-    private Cliente cliente;
+
    
-    
+    /**
+     * Constructor.
+     * Inicializa los objetos necesarios para la interacción por consola.
+     */
 
     public VistaConsola() {
         sc = new Scanner(System.in);
         validacion = new ValidacionInt();
         mensaje = new Mensaje();
-        cliente = new Cliente();
     }
 
     // --- MENÚ PRINCIPAL ---
@@ -47,19 +55,57 @@ public class VistaConsola {
         sc.nextLine(); // limpiar buffer
         return opcion;
     }
-
-    // --- PEDIR NOMBRE DEL CLIENTE ---
-    public void pedirNombreCliente() {
+    
+    /**
+     * Solicita el nombre del cliente.
+     */
+    public String pedirNombreCliente() {
+    	
         mensaje.print("Nombre del cliente: ");
-        String nombreCliente = sc.nextLine().trim();
-        cliente.setNombreCliente(nombreCliente);
+        String nombre = sc.nextLine().trim();
+        return nombre;
         
-        
-       
     }
+    
+    /**
+     * Solicita los apellidos del cliente.
+     */
+    public String pedirApellidosCliente() {
+		// TODO Auto-generated method stub
+		mensaje.print("Apellidos del cliente: ");
+        String apellidos = sc.nextLine().trim();
+        return apellidos;
+        
+	}
+    
+    /**
+     * Solicita el teléfono del cliente.
+     */
+    public String pedirTelefono() {
+    	
+    	mensaje.print("Telefono del cliente: ");
+        String telefono = sc.nextLine().trim();
+        return telefono;
+	}
+    /**
+     * Solicita el email del cliente.
+     */
+    public String pedirEmail() {
+    	
+        mensaje.print("Email del cliente: ");
+        String email = sc.nextLine().trim();
+        return email;
+        
+    }
+   
 
-    // --- PEDIR PRODUCTOS ---
-    public void pedirProductos( ArrayList<String> productos, Map<String, Double> menu) {
+    /**
+     * Permite al usuario introducir productos hasta que escriba "fin".
+     * 
+     * @param productos lista donde se guardan los productos seleccionados
+     * @param menu mapa con el nombre del producto y su precio
+     */
+    public void pedirProductos(ArrayList<String> productos, Map<String, Double> menu) {
 
         String producto = "";
 
@@ -156,4 +202,10 @@ public class VistaConsola {
         mensaje.println("Gracias por usar el servicio");
         sc.close();
     }
+
+	
+
+	
+
+	
 }
